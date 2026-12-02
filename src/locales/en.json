@@ -19,8 +19,7 @@
             "profile": "Profile"
         },
         "topBar": {
-            "searchPlaceholder": "Search Vankoo…",
-            "openMenu": "Open menu"
+            "searchPlaceholder": "Search Vankoo…"
         }
     },
     "iam": {
@@ -96,8 +95,10 @@
                 "hint": "PDF of an electronic invoice"
             },
             "helper": "PDF of an electronic invoice issued through SUNAT. We extract the data: you do not have to type anything.",
-            "submitting": "Uploading…",
-            "uploadComplete": "upload complete",
+            "readyToSend": "ready to send",
+            "sendHint": "Once you send it, we read and validate it on our own. You will see the progress in the invoice detail.",
+            "send": "Send invoice",
+            "sending": "Sending…",
             "removeFile": "Remove",
             "afterTitle": "What happens after you upload it",
             "afterBody": "We read the data, check that it adds up, and validate the invoice with SUNAT. If everything checks out, we publish it so investors can fund it.",
@@ -107,14 +108,42 @@
                 "validating": "Validating with SUNAT",
                 "approved": "Approved",
                 "inAuction": "In auction"
+            }
+        },
+        "steps": {
+            "thePayer": "the payer",
+            "received": "We received your invoice and stored the PDF.",
+            "reading": {
+                "working": "Azure, our document reader, is reading your invoice. It usually takes about 15 seconds.",
+                "confirmBelow": "Confirm them in the form below so it can move on.",
+                "done_one": "We read the invoice from {{issuer}} to {{payer}}: total {{total}}, with {{count}} line item.",
+                "done_other": "We read the invoice from {{issuer}} to {{payer}}: total {{total}}, with {{count}} line items.",
+                "confirmedByYou": "You confirmed the data we read with doubts."
             },
-            "viewDetail": "View detail",
-            "viewInvoice": "View invoice",
-            "uploadAnother": "Upload another"
+            "validating": {
+                "working": "We are checking {{payer}} against the SUNAT registry, sanction lists and the news. It can take up to a minute.",
+                "checked": "We checked {{payer}} against the SUNAT registry, sanction lists and the news.",
+                "rejected": "We checked {{payer}} and, with what we found, we cannot fund this invoice.",
+                "grade": "Risk grade: {{grade}}.",
+                "seeAssessment": "See the full assessment"
+            },
+            "approved": {
+                "offer": "We offer you {{amount}} upfront, at an APR of {{tcea}} %. The offer is valid until {{validUntil}}.",
+                "acceptBelow": "Review the detail below and accept it to publish the invoice.",
+                "pricing": "We are pricing your offer.",
+                "accepted": "You accepted the offer: you receive {{amount}}."
+            },
+            "inAuction": {
+                "published": "Published on {{date}}.",
+                "funding": "Funded {{current}} of {{target}}.",
+                "closes": "The auction closes on {{date}}."
+            }
         },
         "myInvoices": {
             "title": "Invoices",
             "uploadInvoice": "Upload invoice",
+            "uploadShort": "Upload",
+            "invoiceNumber": "Invoice {{number}}",
             "filters": {
                 "search": "Search",
                 "searchPlaceholder": "RUC or invoice number",
@@ -221,21 +250,113 @@
             }
         },
         "errors": {
-            "uploadFailed": "We could not upload the invoice. Please try again."
+            "uploadFailed": "We could not upload the invoice. Please try again.",
+            "notVerified": "Your company must be verified to upload invoices."
+        },
+        "kycGate": {
+            "title": "Your company is not verified yet",
+            "message": "You can upload invoices once we verify your company.",
+            "link": "Go to my profile"
+        },
+        "review": {
+            "title": "Confirm your invoice's details",
+            "description": "We read your invoice, but we're not sure about some details. Compare them with your PDF, fix anything that doesn't match, and confirm. If everything adds up, the invoice moves on by itself.",
+            "fields": {
+                "series": "Series",
+                "number": "Number",
+                "issueDate": "Issue date",
+                "dueDate": "Due date",
+                "issuerRuc": "Issuer RUC",
+                "payerRuc": "Payer RUC",
+                "subtotal": "Subtotal",
+                "tax": "IGV",
+                "total": "Total"
+            },
+            "totalsDoNotAddUp": "The subtotal plus IGV comes to {{expected}}, not the total.",
+            "footnote": "By confirming, you state that these details match your invoice.",
+            "confirm": "Confirm details",
+            "confirming": "Confirming…",
+            "errors": {
+                "invalidRuc": "One of the RUCs is not valid. Check it has 11 digits and matches your invoice.",
+                "invalidFields": "Check the details: one is missing or the due date is before the issue date.",
+                "notInReview": "This invoice is no longer in review. Reload the page to see its status.",
+                "generic": "We couldn't confirm the details. Try again in a moment."
+            },
+            "checkThis": "Check this one."
+        },
+        "issues": {
+            "lowConfidence": "We are not sure we read {{fields}} correctly.",
+            "reviewAction": "Compare it with your PDF in the form below and confirm.",
+            "fields": {
+                "number": "the invoice number",
+                "issueDate": "the issue date",
+                "dueDate": "the due date",
+                "issuerRuc": "the issuer RUC",
+                "payerRuc": "the payer RUC",
+                "subtotal": "the subtotal",
+                "total": "the total"
+            },
+            "codes": {
+                "LOW_OCR_CONFIDENCE": "We are not sure we read some of the data correctly.",
+                "NO_LINE_ITEMS": "We could not find the invoice line items.",
+                "ITEMS_DO_NOT_MATCH_SUBTOTAL": "The line items do not add up to the subtotal.",
+                "TOTALS_DO_NOT_RECONCILE": "The subtotal, IGV and total do not add up.",
+                "FUTURE_ISSUE_DATE": "The issue date we read is later than today.",
+                "ISSUER_EQUALS_PAYER": "The issuer and the payer have the same RUC.",
+                "INVOICE_EXPIRED": "The invoice is already past due, so it cannot be advanced.",
+                "DUPLICATE_FISCAL_INVOICE": "This invoice was already uploaded to Vankoo."
+            }
         }
     },
     "home": {
-        "title": "Signed in",
-        "signedInAs": "You are signed in as <strong>{{email}}</strong>.",
-        "roles": "Roles",
-        "expiresAt": "Session expires",
-        "placeholder": "Placeholder screen. The MYPE dashboard arrives once invoices, profile and wallet are designed."
+        "greeting": "Hi, {{name}}",
+        "title": "Home",
+        "loading": "Loading your summary…",
+        "kpis": {
+            "label": "Your invoices in numbers",
+            "total": "Invoices uploaded",
+            "totalCaption_one": "{{count}} this month",
+            "totalCaption_other": "{{count}} this month",
+            "inReview": "In review",
+            "inReviewCaption_zero": "None waiting on you",
+            "inReviewCaption_one": "{{count}} waiting on you",
+            "inReviewCaption_other": "{{count}} waiting on you",
+            "inAuction": "In auction",
+            "inAuctionCaption": "Open to investors",
+            "funded": "Funded",
+            "fundedCaption": "Fully covered",
+            "notEligible": "Not eligible",
+            "notEligibleCaption": "Cannot be funded",
+            "submitted": "Amount submitted",
+            "submittedCaption": "Sum of the invoices read so far",
+            "fundedAmount": "Amount funded",
+            "fundedAmountCaption": "Put in by investors to date"
+        },
+        "chart": {
+            "title": "Invoices by month",
+            "description": "Uploaded in the last 6 months, by current status",
+            "total": "Total",
+            "month": "Month",
+            "empty": "You did not upload invoices in these months."
+        },
+        "attention": {
+            "title": "Need your attention",
+            "review": "Check the data we read",
+            "acceptQuote": "Accept the offer to publish it",
+            "reviewCta": "Review",
+            "acceptQuoteCta": "See offer"
+        },
+        "recent": {
+            "title": "Latest invoices",
+            "titleOthers": "Your other invoices",
+            "viewAll": "View all",
+            "none": "You have no other invoices."
+        }
     },
     "notFound": {
-        "code": "Error 404",
         "title": "This page does not exist",
         "body": "The link may be misspelled, or the page may have moved.",
-        "back": "Back to home"
+        "back": "Go to home"
     },
     "investment": {
         "offer": {
@@ -260,6 +381,263 @@
             "quoteNotActive": "This offer is no longer valid. Here is the current one.",
             "tooCloseToDueDate": "The invoice is due too soon to open an auction.",
             "unknown": "We could not complete the operation. Please try again."
+        },
+        "rejection": {
+            "reasons": {
+                "PAYER_NOT_IN_REGISTRY": "The payer's RUC is not in SUNAT's registry. Check that it is written correctly on the invoice.",
+                "PAYER_NOT_ACTIVE": "The payer is not an active taxpayer according to SUNAT, so we cannot fund invoices in its name.",
+                "PAYER_DOMICILE_NOT_FOUND": "SUNAT cannot locate the payer's fiscal address, so we cannot fund invoices in its name.",
+                "PAYER_SHELL_COMPANY": "SUNAT has declared the payer a taxpayer without operating capacity: it does not consider its operations real, so we cannot fund invoices in its name."
+            }
+        }
+    },
+    "risk": {
+        "card": {
+            "title": "Risk assessment",
+            "assessedOn": "Assessed on {{date}}",
+            "gradeLine": "Grade {{grade}} · {{score}} points",
+            "scale": "A from 75 points, B from 55 to 74 and C below 55.",
+            "notEligible": "We cannot fund this invoice.",
+            "intro": "We checked {{payer}} (RUC {{ruc}}) against the SUNAT registry, sanction lists, the credit bureau and the news. This is what we found:",
+            "introRejected": "This is what we found when we checked {{payer}} (RUC {{ruc}}):",
+            "startingPoints": "Starting point for every payer.",
+            "total": "Score",
+            "source": "see the source",
+            "simulated": "Simulated",
+            "excludes": "Rules out",
+            "pointsLabel": "{{points}} points",
+            "provisional": "Provisional assessment: made before the payer was checked."
+        }
+    },
+    "profile": {
+        "title": "My profile",
+        "loading": "Loading your profile…",
+        "fields": {
+            "ruc": "RUC",
+            "businessName": "Legal name",
+            "industrySector": "Sector",
+            "contactPhone": "Contact phone",
+            "contactEmail": "Contact email",
+            "legalAddress": "Registered address",
+            "street": "Street",
+            "city": "City",
+            "state": "Region",
+            "postalCode": "Postal code",
+            "country": "Country"
+        },
+        "form": {
+            "rucHint": "11 digits, no spaces.",
+            "rucInvalid": "A RUC has 11 digits.",
+            "sectorPlaceholder": "Choose a sector"
+        },
+        "sectors": {
+            "AGRICULTURE": "Agriculture",
+            "MANUFACTURING": "Manufacturing",
+            "SERVICES": "Services",
+            "TECHNOLOGY": "Technology",
+            "RETAIL": "Retail",
+            "OTHER": "Other"
+        },
+        "certificate": {
+            "title": "Green certificate",
+            "intro": "Upload your environmental certificate (ISO 14001 or ISO 50001) and your invoices can carry the Green Factoring badge in the marketplace.",
+            "status": {
+                "NONE": "No certificate",
+                "UNDER_REVIEW": "Under review",
+                "GREEN": "Green Factoring",
+                "NOT_GREEN": "Not validated"
+            },
+            "standard": "Standard",
+            "issuer": "Issued by",
+            "validUntil": "Valid until",
+            "standards": {
+                "ISO_14001": "ISO 14001 · Environmental management",
+                "ISO_50001": "ISO 50001 · Energy management"
+            },
+            "criteria": {
+                "CERTIFICATE_READABLE": "The certificate could be read",
+                "ACCEPTED_STANDARD": "Accepted standard",
+                "IN_FORCE": "In force",
+                "HOLDER_MATCHES_SUNAT": "Issued to your company",
+                "NOT_ENVIRONMENTAL_OFFENDER": "No environmental sanctions (OEFA)"
+            },
+            "passed": "(passed)",
+            "failed": "(failed)",
+            "notGreenBody": "We could not validate it. See what failed and upload another certificate.",
+            "reviewing": "We are reading your certificate. It usually takes a few seconds.",
+            "uploading": "Uploading the certificate…",
+            "dropzone": {
+                "cta": "Upload your certificate",
+                "replace": "Upload another certificate",
+                "hint": "PDF, JPG or PNG"
+            },
+            "disclaimer": "We check that the certificate is in force and matches your company in SUNAT, and that you have no OEFA sanctions. We do not verify its authenticity with the certification body.",
+            "needsVerification": "You can upload it once we verify your company."
+        },
+        "errors": {
+            "load": "We could not load your profile. Try again in a moment.",
+            "save": "We could not send your data. Check the ficha RUC and try again.",
+            "upload": "We could not upload the certificate. Use a PDF, JPG or PNG and try again.",
+            "contact": "We could not save your contact details. Try again.",
+            "logo": "We could not upload the logo. Use a JPG or PNG image."
+        },
+        "onboarding": {
+            "title": "Complete your company profile",
+            "subtitle": "We verify your RUC before you can operate. It is done only once.",
+            "signOut": "Sign out",
+            "companySection": "Company details",
+            "addressSection": "Tax address",
+            "rucDocumentSection": "Ficha RUC",
+            "rucDocumentHelpLabel": "What the ficha RUC is",
+            "rucDocumentHelp": "It is the certified report you download from SUNAT Operaciones en Línea with your Clave SOL. It carries a digital signature and a QR code.",
+            "dropzone": {
+                "title": "Drag the file here or click to choose it",
+                "hint": "Your ficha RUC's PDF, exactly as you download it from SUNAT",
+                "replace": "Choose another file"
+            },
+            "rucDocumentNotPdf": "The ficha RUC must be the PDF you download from SUNAT.",
+            "rucNotFound": "We could not find that RUC. Check the number.",
+            "nameMismatch": "It does not match the business name SUNAT has for your RUC.",
+            "submit": "Send for review",
+            "sending": "Sending…",
+            "review": {
+                "title": "We are reviewing your profile",
+                "subtitle": "We check your RUC against SUNAT's register and review the ficha you sent.",
+                "working": "Reviewing… it usually takes a few seconds.",
+                "alertTitle": "You can come in, but not operate yet",
+                "alertMessage": "You will be able to upload invoices and top up your wallet once we verify your company.",
+                "goHome": "Go to home"
+            },
+            "verified": {
+                "title": "Your company is verified",
+                "subtitle": "We checked your RUC against the SUNAT registry and the ficha you sent.",
+                "alertTitle": "You can operate now",
+                "alertMessage": "Upload your invoices to receive funding offers.",
+                "goHome": "Go to home"
+            },
+            "rejected": {
+                "title": "We could not verify your company",
+                "subtitle": "Check what we found and send it again. You keep what you already typed.",
+                "retryAt": "You can send it again on {{date}}.",
+                "retryNow": "You can send it again now.",
+                "fix": "Fix and send again"
+            },
+            "reasons": {
+                "TAXPAYER_FOUND": {
+                    "title": "We could not find your RUC at SUNAT",
+                    "message": "Check the number and send it again."
+                },
+                "RUC_DOCUMENT_SIGNED": {
+                    "title": "The ficha RUC does not carry SUNAT's digital signature",
+                    "message": "Download it again from SUNAT Operaciones en Línea and upload it as it is, without editing or scanning it."
+                },
+                "RUC_DOCUMENT_RECENT": {
+                    "title": "The ficha RUC is more than 30 days old",
+                    "message": "Download a new one from SUNAT Operaciones en Línea."
+                },
+                "RUC_DOCUMENT_MATCHES": {
+                    "title": "The ficha RUC belongs to another RUC",
+                    "message": "Upload the ficha of the RUC you typed."
+                },
+                "NAME_MATCHES": {
+                    "title": "The business name does not match SUNAT's",
+                    "message": "Type it exactly as it appears on your ficha RUC."
+                },
+                "TAXPAYER_ACTIVE": {
+                    "title": "Your RUC is not active at SUNAT",
+                    "message": "We can only verify taxpayers whose status is ACTIVO."
+                },
+                "DOMICILE_FOUND": {
+                    "title": "Your tax address is not listed as found (habido)",
+                    "message": "Regularize your tax address at SUNAT and send it again."
+                },
+                "NOT_SHELL_COMPANY": {
+                    "title": "Your RUC is on SUNAT's SSCO list",
+                    "message": "SUNAT lists it as having no operating capacity, so we cannot verify it."
+                },
+                "UNKNOWN": {
+                    "title": "We could not verify your company",
+                    "message": "Check your data and your ficha RUC and send them again."
+                }
+            }
+        },
+        "kyc": {
+            "title": "Verification",
+            "status": {
+                "PENDING": "Not sent",
+                "IN_REVIEW": "In review",
+                "VERIFIED": "Verified",
+                "REJECTED": "Rejected",
+                "DEMO": "Verified (demo)"
+            },
+            "verifiedOn": "Verified on {{date}}.",
+            "submittedOn": "You sent it on {{date}}.",
+            "rejectedOn": "Rejected on {{date}}.",
+            "notSubmitted": "You have not sent your data yet.",
+            "demoNote": "Demonstration ficha signed by Vankoo, not by SUNAT.",
+            "rucDocument": "Ficha RUC",
+            "rucDocumentName": "ficha-ruc.pdf",
+            "uploadedOn": "Uploaded on {{date}}",
+            "view": "View",
+            "viewLabel": "View the ficha RUC",
+            "fix": "Fix and send again",
+            "complete": "Complete profile"
+        },
+        "reviewBanner": {
+            "title": "We are reviewing your data",
+            "message": "You can move around the app, but you cannot edit your profile or operate until we finish."
+        },
+        "summary": {
+            "sector": "Sector",
+            "phone": "Phone",
+            "address": "Legal address",
+            "email": "Contact email",
+            "ruc": "RUC {{ruc}}"
+        },
+        "edit": {
+            "button": "Edit details",
+            "title": "Edit contact details",
+            "description": "The RUC and the business name do not change: they are what we verified with SUNAT.",
+            "save": "Save",
+            "saving": "Saving…",
+            "cancel": "Cancel"
+        },
+        "logo": {
+            "change": "Change the logo",
+            "alt": "{{name}} logo"
+        }
+    },
+    "finance": {
+        "title": "Wallet",
+        "loading": "Loading your wallet",
+        "panel": {
+            "inTransit": "On the way",
+            "inTransitCount_one": "{{count}} invoice in progress",
+            "inTransitCount_other": "{{count}} invoices in progress",
+            "inTransitNone": "no invoices in progress",
+            "available": "Available to withdraw"
+        },
+        "movements": {
+            "title": "Movements",
+            "summary": "{{shown}} of {{total}} movements",
+            "types": {
+                "ADELANTO": "Invoice payout",
+                "RECARGA": "Top-up",
+                "INVERSION": "Investment",
+                "RETIRO": "Withdrawal",
+                "COMISION": "Vankoo fee",
+                "unknown": "Movement"
+            },
+            "adelantoDetail": "Auction funded · {{date}}"
+        },
+        "empty": {
+            "title": "Your wallet opens with your first payout",
+            "description": "When one of your invoices gets funded, the money lands here and you can withdraw it to your bank account.",
+            "action": "See my invoices"
+        },
+        "error": {
+            "title": "We couldn't load your wallet",
+            "message": "Check your connection and try again in a few seconds."
         }
     }
 }

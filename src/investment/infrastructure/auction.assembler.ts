@@ -26,13 +26,23 @@ export class AuctionAssembler {
             currentFunding: amount(resource.currentFunding),
             publishedAt: toDateOrNull(resource.publishedAt),
             expiresAt: toDateOrNull(resource.expiresAt),
-            acceptedQuote: resource.acceptedQuote && this.toQuoteFromResource(resource.acceptedQuote)
+            acceptedQuote: resource.acceptedQuote && this.toQuoteFromResource(resource.acceptedQuote),
+            // Older Investment builds do not send these: absent reads as not rejected.
+            rejectionReasonCode: resource.rejectionReasonCode ?? null,
+            rejectionReason: resource.rejectionReason ?? null
         });
     }
 
     /** The auction of one response, or null when the body is not one this build knows. */
     static toAuctionFromResponse(response: AxiosResponse<AuctionResource>): Auction | null {
         return this.toAuctionFromResource(response.data);
+    }
+
+    /** Every auction of the list this build knows how to read. */
+    static toAuctionsFromResponse(response: AxiosResponse<AuctionResource[]>): Auction[] {
+        return response.data
+            .map(resource => this.toAuctionFromResource(resource))
+            .filter((auction): auction is Auction => auction !== null);
     }
 
     /**

@@ -13,6 +13,27 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+    /* The rail's "working on it" stroke: a bar that crosses the stretch toward the next
+       milestone and starts again, for as long as the platform is working on its own. */
+    --animate-rail-loading: rail-loading 1.6s ease-in-out infinite;
+    @keyframes rail-loading {
+        from {
+            transform: translateX(-100%);
+        }
+        to {
+            transform: translateX(100%);
+        }
+    }
+    --animate-rail-loading-vertical: rail-loading-vertical 1.6s ease-in-out infinite;
+    @keyframes rail-loading-vertical {
+        from {
+            transform: translateY(-100%);
+        }
+        to {
+            transform: translateY(100%);
+        }
+    }
+
     /* Typography. Poppins is the brand voice and lives only in the logo and
        landing headlines; everything inside the product is Plus Jakarta Sans. */
     --font-sans: var(--vk-family-app);
@@ -101,6 +122,18 @@
     --color-surface-raised: var(--vk-surface-raised);
     --color-surface-sunken: var(--vk-surface-sunken);
     --color-surface-inverse: var(--vk-surface-inverse);
+    /* What receives content sinks, what is pressed stands out: fields (Input,
+       Select, the dropzone) fill with surface/field, buttons with action/ghost/bg.
+       Both keep border/strong, which is what actually draws them. */
+    --color-surface-field: var(--vk-surface-field);
+
+    --color-action-ghost: var(--vk-action-ghost-bg);
+    --color-action-primary-hover: var(--vk-action-primary-bg-hover);
+    --color-action-secondary-hover: var(--vk-action-secondary-bg-hover);
+    --color-action-danger-hover: var(--vk-action-danger-bg-hover);
+    --color-action-danger-fg: var(--vk-action-danger-fg);
+    --color-action-disabled: var(--vk-action-disabled-bg);
+    --color-action-disabled-fg: var(--vk-action-disabled-fg);
 
     --color-fg: var(--vk-text-primary);
     --color-fg-secondary: var(--vk-text-secondary);
@@ -216,14 +249,17 @@
     --chart-4: var(--vk-navy-600);
     --chart-5: var(--vk-red-500);
 
-    /* The sidebar is the navy surface from the mockups. */
-    --sidebar: var(--vk-surface-inverse);
-    --sidebar-foreground: var(--vk-text-inverse);
+    /* The sidebar is a raised surface like the top bar, as in the mockups, and
+       flips with the theme. Only the active item is navy: it borrows the Secondary
+       button's pair, which holds AA in both themes (14.6:1 and 5:1). The mockups
+       paint it with secondary/bg-hover, but white on that falls to 4.1:1 in dark. */
+    --sidebar: var(--vk-surface-raised);
+    --sidebar-foreground: var(--vk-text-primary);
     --sidebar-primary: var(--vk-action-primary-bg);
     --sidebar-primary-foreground: var(--vk-action-primary-fg);
-    --sidebar-accent: var(--vk-action-secondary-bg-hover);
-    --sidebar-accent-foreground: var(--vk-text-inverse);
-    --sidebar-border: var(--vk-navy-800);
+    --sidebar-accent: var(--vk-action-secondary-bg);
+    --sidebar-accent-foreground: var(--vk-action-secondary-fg);
+    --sidebar-border: var(--vk-border-subtle);
     --sidebar-ring: var(--vk-border-focus);
 }
 
@@ -247,5 +283,12 @@
     }
     :root.dark {
         color-scheme: dark;
+    }
+    /* Only for the frame the theme changes in (see `applyTheme` in theme.ts). */
+    .theme-switching,
+    .theme-switching *,
+    .theme-switching *::before,
+    .theme-switching *::after {
+        transition: none !important;
     }
 }
